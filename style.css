@@ -1,0 +1,487 @@
+/* ========== COLOURS (change them here and the whole site updates) ========== */
+:root {
+  --navy: #111827;        /* main background */
+  --purple: #211D35;      /* section backgrounds */
+  --lavender: #A78BFA;    /* accent */
+  --sky: #7DD3FC;         /* highlights */
+  --white: #F8FAFC;       /* text */
+  --grey: #CBD5E1;        /* secondary text */
+}
+
+/* ========== RESET & BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* stops the fixed header covering section titles */
+}
+
+body {
+  font-family: "DM Sans", Arial, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+h1, h2, h3, .logo {
+  font-family: "Sora", Arial, sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* keyboard focus stays visible */
+a:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(17, 24, 39, 0.92);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--lavender);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--grey);
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--white);
+  border-color: var(--lavender);
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 70px;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hello {
+  color: var(--sky);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.hero-text h1 {
+  font-size: 3.4rem;
+  font-weight: 800;
+}
+
+.role {
+  font-family: "Sora", Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--lavender);
+  margin: 10px 0 20px;
+}
+
+.intro {
+  color: var(--grey);
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid var(--lavender);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  background: var(--lavender);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+   color: var(--white);
+   background:  var(--lavender) ;
+}
+
+.btn-outline {
+  
+  color: var(--white);
+}
+
+.btn-outline:hover {
+  background: var(--lavender);
+  color: var(--navy);
+}
+
+/* picture on the right: rounded rectangle, lavender glow, gentle float */
+.hero-image {
+  flex: 0 0 380px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 0 60px rgba(167, 139, 250, 0.45);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* ========== GENERAL SECTIONS ========== */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--purple);
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--lavender);
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+.section-sub {
+  color: var(--grey);
+  margin: 14px 0 40px;
+}
+
+/* ========== PROJECTS ========== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--navy);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 16px;
+  padding: 30px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--lavender);
+}
+
+.project-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--grey);
+}
+
+.built-with {
+  margin: 16px 0 20px;
+}
+
+.built-label {
+  display: block;
+  color: var(--sky);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-tags li {
+  background: var(--purple);
+  border: 1px solid var(--lavender);
+  color: var(--white);
+  padding: 6px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.project-link {
+  color: var(--lavender);
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.project-link:hover {
+  border-color: var(--lavender);
+}
+
+/* ========== SKILLS ========== */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skills-list li {
+  background: var(--purple);
+  border: 1px solid var(--lavender);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.skills-list li:hover {
+  background: var(--lavender);
+  color: var(--navy);
+}
+
+/* ========== EXPERIENCE ========== */
+.experience-card {
+  margin-top: 40px;
+  background: var(--navy);
+  border-left: 5px solid var(--lavender);
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 560px;
+}
+
+.experience-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.experience-card p {
+  color: var(--grey);
+}
+
+.edu-status {
+  color: var(--sky) !important;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(167, 139, 250, 0.3);
+  padding: 80px 0 30px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.footer-message {
+  color: var(--grey);
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.contact-line {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.contact-line a {
+  color: var(--lavender);
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.contact-line a:hover {
+  border-color: var(--lavender);
+}
+
+.or {
+  color: var(--grey);
+  margin: 0 8px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+
+.socials a {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--lavender);
+  border-radius: 50px;
+  color: var(--grey);
+  transition: background 0.2s, color 0.2s;
+}
+
+.socials a:hover {
+  background: var(--lavender);
+  color: var(--navy);
+}
+
+.copyright {
+  color: var(--grey);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ========== TABLET & PHONE ========== */
+/* Below 850px wide: the picture moves under the text and everything centres */
+@media (max-width: 850px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    flex: none;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .hero-image img {
+    height: 420px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .nav {
+    gap: 20px;
+  }
+
+  .hero {
+    padding-top: 150px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+
+  .footer h2 {
+    font-size: 1.9rem;
+  }
+
+  .or {
+    display: block;
+    margin: 6px 0;
+  }
+}
+
+/* people who turn off animations in their device settings won't see the floating picture */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-image img { animation: none; }
+  .btn, .project-card { transition: none; }
+}
